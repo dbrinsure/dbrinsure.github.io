@@ -248,8 +248,8 @@ body {
 }
 
 .agent-photo {
-  width: 72px;
-  height: 72px;
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
   object-fit: cover;
   border: 3px solid var(--accent);
