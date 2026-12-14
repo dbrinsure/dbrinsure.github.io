@@ -683,6 +683,9 @@ body {
   .mobile-badge {
     margin-top: 6px;
     margin-bottom: 8px;
+    font-size: clamp(0.68rem, 3.1vw, 0.82rem);
+    padding: 5px 10px;
+    white-space: nowrap;
   }
   .mobile-agent-sub {
     font-size: 0.88rem !important;
