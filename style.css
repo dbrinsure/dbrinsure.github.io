@@ -713,6 +713,9 @@ body {
     border-radius: 12px;
     border-top: 5px solid var(--accent);
   }
+  .desktop-badge {
+    display: none;
+  }
 }
 
 /* Fix Schedule a Call button: Navy Blue background + White text */
