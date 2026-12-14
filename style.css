@@ -680,13 +680,14 @@ body {
     line-height: 1.2;
     margin-bottom: 4px;
   }
+  .mobile-badge {
+    margin-top: 6px;
+    margin-bottom: 8px;
+  }
   .mobile-agent-sub {
     font-size: 0.88rem !important;
     color: #cbd5e1 !important;
     margin-bottom: 0 !important;
-  }
-  .hero-main .badge {
-    display: none;
   }
   .hero h1 {
     font-size: 1.9rem;
