@@ -638,6 +638,12 @@ body {
   .hero h1 {
     font-size: 2rem;
   }
+  .hero {
+    padding: 36px 0 48px;
+  }
+  .top-bar {
+    font-size: 0.78rem;
+  }
 }
 
 /* Fix Schedule a Call button: Navy Blue background + White text */
