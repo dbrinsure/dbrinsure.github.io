@@ -719,6 +719,16 @@ body {
   .desktop-badge {
     display: none;
   }
+  .mobile-verify-link {
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-bottom: 14px;
+  }
+  .mobile-verify-link:hover {
+    color: #6ee7b7;
+  }
 }
 
 /* Fix Schedule a Call button: Navy Blue background + White text */
