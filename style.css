@@ -296,6 +296,7 @@ body {
 /* Sections & Cards */
 .section {
   padding: 68px 0;
+  border-bottom: 4px solid var(--accent)
 }
 
 .section-alt {
@@ -628,8 +629,23 @@ body {
 }
 
 @media (max-width: 860px) {
-  .hero-grid, .cards-grid, .about-grid, .form-wrapper, .form-row {
+  .hero-grid, .about-grid, .form-wrapper, .form-row {
     grid-template-columns: 1fr;
+  }
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .cards-grid .card {
+    padding: 16px 14px;
+  }
+  .cards-grid .card h3 {
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+  .cards-grid .card p {
+    font-size: 0.84rem;
+    line-height: 1.45;
   }
   .nav-content {
     gap: 12px;
