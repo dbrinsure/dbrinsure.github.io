@@ -195,6 +195,12 @@
       </div>
 
       <form id="callbackForm" class="contact-form">
+        <input type="hidden" name="access_key" value="9af18065-d6b1-44ab-ba81-44a50f534913" />
+        <input type="hidden" name="subject" value="New Plan Review Request — DBR Insurance Agency" />
+        <input type="hidden" name="from_name" value="DBR Insurance Website" />
+        <input type="hidden" name="lead_source" value="dbrinsure warm web lead" />
+        <input type="checkbox" name="botcheck" style="display: none;" />
+
         <div class="form-group">
           <label for="name">Full Name *</label>
           <input type="text" id="name" name="name" required placeholder="John Smith" />
@@ -230,16 +236,14 @@
 
         <!-- TCPA Consent Checkbox -->
         <div class="checkbox-group">
-          <input type="checkbox" id="tcpa_consent" name="tcpa_consent" required />
+          <input type="checkbox" id="tcpa_consent" name="tcpa_consent" value="Yes" required />
           <label for="tcpa_consent">
             By checking this box, I agree to receive phone calls or text messages from DBR Insurance Agency at the number provided regarding my insurance inquiry. Consent is not a condition of purchase. Message & data rates may apply. View our <a href="privacy.html">Privacy Policy</a>.
           </label>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-full">Request My Free Callback</button>
-        <p id="formStatus" style="margin-top: 12px; font-size: 0.9rem; color: var(--primary); font-weight: 600; display: none;">
-          Opening your email app to send your request to info@dbrinsure.com — or call/text (407) 406-7628 directly!
-        </p>
+        <button type="submit" id="submitBtn" class="btn btn-primary btn-full">Request My Free Callback</button>
+        <p id="formStatus" style="margin-top: 12px; font-size: 0.9rem; font-weight: 600; display: none;"></p>
       </form>
     </div>
   </section>
@@ -333,27 +337,40 @@
   </footer>
 
   <!-- Direct Email Submission Script -->
-  <script>
-    document.getElementById('callbackForm').addEventListener('submit', function(e) {
+ <script>
+    document.getElementById('callbackForm').addEventListener('submit', async function(e) {
       e.preventDefault();
-      var name = document.getElementById('name').value;
-      var phone = document.getElementById('phone').value;
-      var zip = document.getElementById('zip').value;
-      var email = document.getElementById('email').value;
-      var interest = document.getElementById('interest').value;
+      var form = e.target;
+      var btn = document.getElementById('submitBtn');
+      var status = document.getElementById('formStatus');
 
-      var subject = encodeURIComponent('New Plan Review Request - ' + name);
-      var body = encodeURIComponent(
-        'Name: ' + name + '\n' +
-        'Phone: ' + phone + '\n' +
-        'ZIP Code: ' + zip + '\n' +
-        'Email: ' + email + '\n' +
-        'Coverage Interest: ' + interest + '\n' +
-        'TCPA Consent Given: Yes'
-      );
+      btn.disabled = true;
+      btn.textContent = 'Sending Request...';
+      status.style.display = 'none';
 
-      document.getElementById('formStatus').style.display = 'block';
-      window.location.href = 'mailto:info@dbrinsure.com?subject=' + subject + '&body=' + body;
+      try {
+        var response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: new FormData(form)
+        });
+        var result = await response.json();
+
+        if (result.success) {
+          status.style.color = 'var(--accent-hover)';
+          status.textContent = 'Thank you! Your request was received—Devon will reach out shortly.';
+          status.style.display = 'block';
+          form.reset();
+        } else {
+          throw new Error(result.message || 'Submission failed');
+        }
+      } catch (err) {
+        status.style.color = '#b91c1c';
+        status.textContent = 'Something went wrong sending your request. Please call or text (407) 406-7628 directly.';
+        status.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Request My Free Callback';
+      }
     });
   </script>
 
