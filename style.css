@@ -406,25 +406,25 @@ body {
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
 }
 
-/* Lower Section = White (#experience) */
-#experience {
+/* Lower Section = White (#reviews) */
+#reviews {
   background: var(--white);
   color: var(--text-dark);
 }
 
-#experience .section-title {
+#reviews .section-title {
   color: var(--primary-dark);
 }
 
-#experience .section-subtitle {
+#reviews .section-subtitle {
   color: var(--text-muted);
 }
 
-#experience .reviews-track {
+#reviews .reviews-track {
   grid-template-columns: repeat(2, 1fr);
 }
 
-#experience .card {
+#reviews .card {
   border-top: 4px solid var(--accent);
   box-shadow: 0 6px 18px rgba(11, 57, 84, 0.08);
 }
@@ -642,7 +642,7 @@ body {
     font-size: 0.84rem;
     line-height: 1.45;
   }
-  #experience .reviews-track {
+  #reviews .reviews-track {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -650,7 +650,7 @@ body {
     padding-bottom: 10px;
     -webkit-overflow-scrolling: touch;
   }
-  #experience .reviews-track .review-card {
+  #reviews .reviews-track .review-card {
     flex: 0 0 82%;
     scroll-snap-align: start;
   }
