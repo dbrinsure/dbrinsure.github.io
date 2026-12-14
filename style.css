@@ -623,6 +623,10 @@ body {
 }
 
 /* Responsive */
+.mobile-agent-intro {
+  display: none;
+}
+
 @media (max-width: 860px) {
   .hero-grid, .cards-grid, .about-grid, .form-wrapper, .form-row {
     grid-template-columns: 1fr;
@@ -652,16 +656,61 @@ body {
   .hero {
     padding: 32px 0 44px;
   }
-  .hero-card {
-    order: -1; /* Puts your Agent Card & Photo at the very top on mobile */
-    padding: 20px;
+  .desktop-agent-header {
+    display: none;
   }
-  .agent-photo {
-    width: 96px;
-    height: 96px;
+  .mobile-agent-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .mobile-agent-intro .agent-photo {
+    width: 124px;
+    height: 124px;
+    border-width: 4px;
+    margin-bottom: 12px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  }
+  .mobile-agent-name {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .mobile-agent-sub {
+    font-size: 0.88rem !important;
+    color: #cbd5e1 !important;
+    margin-bottom: 0 !important;
+  }
+  .hero-main .badge {
+    display: none;
   }
   .hero h1 {
-    font-size: 1.95rem;
+    font-size: 1.9rem;
+    text-align: center;
+  }
+  .hero-main > p {
+    text-align: center;
+  }
+  .hero-cta {
+    flex-direction: column;
+  }
+  .hero-cta .btn {
+    width: 100%;
+    text-align: center;
+  }
+  .sub-note {
+    text-align: center;
+    margin-bottom: 24px !important;
+  }
+  .hero-card {
+    background: var(--white);
+    padding: 22px 20px;
+    border-radius: 12px;
+    border-top: 5px solid var(--accent);
   }
 }
 
