@@ -255,6 +255,43 @@ body {
   border: 3px solid var(--accent);
 }
 
+.agent-location {
+  font-size: 0.85rem !important;
+  color: var(--text-dark) !important;
+  font-weight: 600;
+  margin-bottom: 2px !important;
+}
+
+/* Licensed States Outro Bar */
+.licensed-states-bar {
+  margin-top: 32px;
+  padding: 16px 20px;
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.states-label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--primary-dark);
+}
+
+.state-pill {
+  background: var(--white);
+  color: var(--primary);
+  border: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
 .agent-header h3 {
   color: var(--primary-dark);
   margin-bottom: 2px;
@@ -779,5 +816,9 @@ body {
   .privacy-callout {
     order: 4;
     margin-top: 16px;
+  }
+  .licensed-states-bar {
+    margin-top: 24px;
+    padding: 14px 16px;
   }
 }
