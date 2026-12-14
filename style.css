@@ -375,7 +375,13 @@ body {
   color: var(--white);
 }
 
-.section-alt .form-info h2,
+.section-alt .form-info h2 {
+  color: var(--white);
+  font-size: 1.95rem;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
 .section-alt .form-info p {
   color: var(--white);
 }
@@ -387,6 +393,10 @@ body {
   padding: 14px 16px;
   border-radius: 8px;
   box-shadow: none;
+}
+
+.section-alt .privacy-callout strong {
+  color: #34d399;
 }
 
 .section-alt .contact-form {
@@ -480,9 +490,9 @@ body {
 
 .form-group label {
   display: block;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.9rem;
-  color: var(--accent-hover);
+  color: var(--primary-dark);
   margin-bottom: 6px;
 }
 
@@ -755,9 +765,13 @@ body {
   }
   .form-info h2 {
     order: 1;
+    text-align: center;
+    font-size: 1.95rem;
   }
   .form-info > p:not(.privacy-callout) {
     order: 2;
+    text-align: center;
+    margin-bottom: 18px;
   }
   .contact-form {
     order: 3;
