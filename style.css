@@ -593,7 +593,6 @@ body {
 .footer-phone {
   color: #6ee7b7;
   font-weight: 700;
-  font-size: 1rem;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -750,5 +749,21 @@ body {
   }
   .footer-badge {
     font-size: clamp(0.68rem, 3vw, 0.78rem);
+  }
+  .form-info {
+    display: contents;
+  }
+  .form-info h2 {
+    order: 1;
+  }
+  .form-info > p:not(.privacy-callout) {
+    order: 2;
+  }
+  .contact-form {
+    order: 3;
+  }
+  .privacy-callout {
+    order: 4;
+    margin-top: 16px;
   }
 }
