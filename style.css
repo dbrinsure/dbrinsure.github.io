@@ -296,13 +296,8 @@ body {
 /* Sections & Cards */
 .section {
   padding: 68px 0;
-  border-bottom: 4px solid var(--accent)
-}
-
-.section-alt {
-  background: var(--bg-light);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  background: var(--white);
+  border-bottom: 4px solid var(--accent);
 }
 
 .section-title {
@@ -374,69 +369,48 @@ body {
   height: 26px;
 }
 
-/* About Grid */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 40px;
-  align-items: center;
-}
-
-.about-grid h2 {
-  color: var(--primary-dark);
-  margin-bottom: 14px;
-}
-
-.about-grid p {
-  color: var(--text-muted);
-  margin-bottom: 14px;
-}
-
-.credentials-box {
-  background: var(--white);
-  padding: 26px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  border-left: 5px solid var(--accent);
-  box-shadow: 0 6px 18px rgba(11, 57, 84, 0.07);
-}
-
-.credentials-box h3 {
-  color: var(--primary-dark);
-  margin-bottom: 12px;
-}
-
-.credentials-list {
-  list-style: none;
-}
-
-.credentials-list li {
-  margin-bottom: 8px;
-  font-size: 0.95rem;
-}
-
-.credentials-list a {
-  color: var(--primary);
-  font-weight: 600;
-}
-
-/* Client Experience Band */
-#experience {
-  background: var(--primary);
+/* Upper Section = Navy (.section-alt / #callback) */
+.section-alt {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
   color: var(--white);
+}
+
+.section-alt h2,
+.section-alt .form-info p {
+  color: var(--white);
+}
+
+.section-alt .privacy-callout {
+  background: rgba(255, 255, 255, 0.1);
+  border-left: 4px solid var(--accent);
+  color: #e2e8f0;
+  padding: 14px 16px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.section-alt .contact-form {
+  background: var(--white);
+  color: var(--text-dark);
+}
+
+/* Lower Section = White (#experience) */
+#experience {
+  background: var(--white);
+  color: var(--text-dark);
 }
 
 #experience .section-title {
-  color: var(--white);
+  color: var(--primary-dark);
 }
 
 #experience .section-subtitle {
-  color: #cbd5e1;
+  color: var(--text-muted);
 }
 
 #experience .card {
   border-top: 4px solid var(--accent);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 6px 18px rgba(11, 57, 84, 0.08);
 }
 
 .stars {
@@ -468,6 +442,18 @@ body {
   font-style: normal;
   margin-bottom: 16px;
   color: var(--text-dark);
+}
+
+.cta-review-card .btn-secondary.btn-sm {
+  background: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+}
+
+.cta-review-card .btn-secondary.btn-sm:hover {
+  background: var(--primary-dark);
+  color: var(--white);
+  border-color: var(--primary-dark);
 }
 
 /* Form Section */
@@ -629,7 +615,7 @@ body {
 }
 
 @media (max-width: 860px) {
-  .hero-grid, .about-grid, .form-wrapper, .form-row {
+  .hero-grid, .form-wrapper, .form-row {
     grid-template-columns: 1fr;
   }
   .cards-grid {
@@ -745,17 +731,4 @@ body {
   .mobile-verify-link:hover {
     color: #6ee7b7;
   }
-}
-
-/* Fix Schedule a Call button: Navy Blue background + White text */
-.cta-review-card .btn-secondary.btn-sm {
-  background: var(--primary);
-  color: var(--white);
-  border-color: var(--primary);
-}
-
-.cta-review-card .btn-secondary.btn-sm:hover {
-  background: var(--primary-dark);
-  color: var(--white);
-  border-color: var(--primary-dark);
 }
