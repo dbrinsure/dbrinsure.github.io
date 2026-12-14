@@ -627,22 +627,41 @@ body {
   .hero-grid, .cards-grid, .about-grid, .form-wrapper, .form-row {
     grid-template-columns: 1fr;
   }
+  .nav-content {
+    gap: 12px;
+  }
+  .brand {
+    font-size: 1.12rem;
+  }
+  .nav-links .btn-sm {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
   .nav-links a:not(.btn) {
     display: none;
   }
-  .top-bar-content {
-    flex-direction: column;
-    gap: 4px;
-    text-align: center;
-  }
-  .hero h1 {
-    font-size: 2rem;
-  }
-  .hero {
-    padding: 36px 0 48px;
-  }
   .top-bar {
     font-size: 0.78rem;
+  }
+  .top-bar-content {
+    flex-direction: column;
+    gap: 3px;
+    text-align: center;
+  }
+  .hero {
+    padding: 32px 0 44px;
+  }
+  .hero-card {
+    order: -1; /* Puts your Agent Card & Photo at the very top on mobile */
+    padding: 20px;
+  }
+  .agent-photo {
+    width: 96px;
+    height: 96px;
+  }
+  .hero h1 {
+    font-size: 1.95rem;
   }
 }
 
