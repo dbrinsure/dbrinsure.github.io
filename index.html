@@ -245,6 +245,9 @@
           </label>
         </div>
 
+        <!-- Web3Forms Native hCaptcha -->
+        <div class="h-captcha" data-captcha="true" style="margin-bottom: 16px;"></div>
+
         <button type="submit" id="submitBtn" class="btn btn-primary btn-full">Request My Free Callback</button>
         <p id="formStatus" style="margin-top: 12px; font-size: 0.9rem; font-weight: 600; display: none;"></p>
       </form>
@@ -366,6 +369,9 @@
     </div>
   </footer>
 
+  <!-- Web3Forms hCaptcha Loader -->
+  <script src="https://web3forms.com/client/script.js" async defer></script>
+
   <!-- Web3Forms Inline Submission Script -->
   <script>
     document.getElementById('callbackForm').addEventListener('submit', async function(e) {
@@ -373,6 +379,14 @@
       var form = e.target;
       var btn = document.getElementById('submitBtn');
       var status = document.getElementById('formStatus');
+
+      var hCaptchaResponse = form.querySelector('textarea[name="h-captcha-response"]');
+      if (!hCaptchaResponse || !hCaptchaResponse.value) {
+        status.style.color = '#b91c1c';
+        status.textContent = 'Please complete the captcha verification box before submitting.';
+        status.style.display = 'block';
+        return;
+      }
 
       btn.disabled = true;
       btn.textContent = 'Sending Request...';
@@ -390,6 +404,9 @@
           status.textContent = 'Thank you! Your request was received—Devon will reach out shortly.';
           status.style.display = 'block';
           form.reset();
+          if (window.hcaptcha) {
+            window.hcaptcha.reset();
+          }
         } else {
           throw new Error(result.message || 'Submission failed');
         }
@@ -402,6 +419,7 @@
         btn.textContent = 'Request My Free Callback';
       }
     });
+  </script>
   </script>
 
 </body>
