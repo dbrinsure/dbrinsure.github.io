@@ -30,7 +30,12 @@
       { "@type": "City", "name": "Orlando" }
     ],
     "openingHours": "Mo-Fr 09:00-18:00",
-    "description": "Independent Florida 2-15 licensed insurance agency specializing in statewide ACA Marketplace health plans, Medicare guidance, and Life & Supplemental coverage."
+    "description": "Independent Florida 2-15 licensed insurance agency specializing in statewide ACA Marketplace health plans, Medicare guidance, and Life & Supplemental coverage.",
+    "sameAs": [
+      "https://www.instagram.com/dbrinsure/",
+      "https://www.facebook.com/dbrinsure/",
+      "https://www.linkedin.com/company/dbrinsure/"
+    ]
   }
   </script>
 </head>
@@ -242,9 +247,6 @@
           </label>
         </div>
 
-        <!-- Web3Forms Native hCaptcha -->
-        <div class="h-captcha" data-captcha="true" style="margin-bottom: 16px;"></div>
-
         <button type="submit" id="submitBtn" class="btn btn-primary btn-full">Request My Free Callback</button>
         <p id="formStatus" style="margin-top: 12px; font-size: 0.9rem; font-weight: 600; display: none;"></p>
       </form>
@@ -327,6 +329,33 @@
           <a href="index.html">Home</a>
           <a href="privacy.html">Privacy Policy</a>
           <a href="tel:+14074067628" class="footer-phone">(407) 406-7628</a>
+
+          <div class="footer-socials" aria-label="Social Media Links">
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/dbrinsure/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/dbrinsure/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/company/dbrinsure/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -339,9 +368,6 @@
     </div>
   </footer>
 
-  <!-- Web3Forms hCaptcha Loader -->
-  <script src="https://web3forms.com/client/script.js" async defer></script>
-
   <!-- Web3Forms Inline Submission Script -->
   <script>
     document.getElementById('callbackForm').addEventListener('submit', async function(e) {
@@ -349,14 +375,6 @@
       var form = e.target;
       var btn = document.getElementById('submitBtn');
       var status = document.getElementById('formStatus');
-
-      var hCaptchaResponse = form.querySelector('textarea[name="h-captcha-response"]');
-      if (!hCaptchaResponse || !hCaptchaResponse.value) {
-        status.style.color = '#b91c1c';
-        status.textContent = 'Please complete the captcha verification box before submitting.';
-        status.style.display = 'block';
-        return;
-      }
 
       btn.disabled = true;
       btn.textContent = 'Sending Request...';
@@ -374,9 +392,6 @@
           status.textContent = 'Thank you! Your request was received—Devon will reach out shortly.';
           status.style.display = 'block';
           form.reset();
-          if (window.hcaptcha) {
-            window.hcaptcha.reset();
-          }
         } else {
           throw new Error(result.message || 'Submission failed');
         }
