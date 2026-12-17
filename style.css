@@ -930,4 +930,16 @@ body {
     padding-left: 0;
     border-left: none;
   }
+  /* Make Google Calendar scheduling modal solid & above sticky navbar */
+  .calendar-modal-backdrop,
+  [class*="scheduling"] {
+    z-index: 9999 !important;
+  }
+  
+  /* Dim page content behind the open scheduling dialog */
+  body:has(dialog[open]),
+  body:has([role="dialog"]) .hero,
+  body:has([role="dialog"]) .navbar {
+    filter: brightness(0.45);
+  }
 }
