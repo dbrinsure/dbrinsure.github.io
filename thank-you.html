@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You | DBR Insurance Agency</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    body.thankyou-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background-color: var(--bg-alt, #f8fafc);
+    }
+
+    .ty-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--white, #ffffff);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg, 0 20px 50px rgba(0, 0, 0, 0.15));
+      text-align: center;
+    }
+
+    .ty-header {
+      background: var(--primary, #0b192c);
+      padding: 32px 24px 26px;
+      color: var(--white, #ffffff);
+    }
+
+    .ty-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(52, 211, 153, 0.16);
+      border: 2px solid var(--accent, #10b981);
+      color: #6ee7b7;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .ty-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .ty-header h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin: 0 0 6px;
+      color: var(--white, #ffffff);
+    }
+
+    .ty-header p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .ty-body {
+      padding: 24px 22px 22px;
+    }
+
+    .ty-note {
+      font-size: 0.92rem;
+      color: var(--text-muted, #475569);
+      line-height: 1.55;
+      margin: 0 0 20px;
+    }
+
+    .ty-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ty-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .ty-btn:active {
+      transform: scale(0.98);
+    }
+
+    .ty-btn-primary {
+      background: var(--accent, #10b981);
+      color: var(--white, #ffffff);
+    }
+
+    .ty-btn-dark {
+      background: var(--primary, #0b192c);
+      color: var(--white, #ffffff);
+    }
+
+    .ty-btn-outline {
+      background: var(--bg-alt, #f8fafc);
+      color: var(--primary, #0b192c);
+      border: 1px solid var(--border, #e2e8f0);
+    }
+
+    .ty-footer {
+      margin-top: 18px;
+      font-size: 0.75rem;
+      color: var(--text-muted, #64748b);
+    }
+
+    .ty-footer a {
+      color: var(--accent-hover, #059669);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="thankyou-page">
+
+  <main class="ty-card">
+    <div class="ty-header">
+      <div class="ty-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h1>Request Received!</h1>
+      <p>Thank you for reaching out to DBR Insurance Agency.</p>
+    </div>
+
+    <div class="ty-body">
+      <p class="ty-note">
+        Devon will review your details and reach out shortly by phone or text. Want to skip the wait or make sure you recognize the number when we call?
+      </p>
+
+      <div class="ty-actions">
+        <a href="card.html" class="ty-btn ty-btn-primary">Save Devon's Contact Card</a>
+        <a href="tel:+14074067628" class="ty-btn ty-btn-dark">Call or Text (407) 406-7628</a>
+        <a href="index.html" class="ty-btn ty-btn-outline">← Back to Homepage</a>
+      </div>
+
+      <div class="ty-footer">
+        FL License #G396474 • NPN #22450223<br />
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
