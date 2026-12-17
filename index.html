@@ -313,3 +313,110 @@
             <a href="https://www.linkedin.com/company/dbrinsure/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimers">
+        <p>
+          <strong>Important Disclosure:</strong> DBR Insurance Agency is an independent licensed insurance agency and is not affiliated with, endorsed by, or acting on behalf of HealthCare.gov, Medicare, the Centers for Medicare & Medicaid Services (CMS), or any federal or state government agency. We do not offer every plan available in your area. Any information we provide is limited to those plans we do offer in your Florida county. Please contact HealthCare.gov or 1-800-318-2596 (or Medicare.gov / 1-800-MEDICARE for Medicare inquiries) to get information on all of your options. Plan availability, benefits, and subsidy eligibility vary by county, household size, and income. No obligation to enroll. DBR Insurance Agency and its agents do not provide tax or legal advice; consult a qualified tax or legal professional regarding your specific situation.
+        </p>
+        <p class="copyright">© 2026 DBR Insurance Agency. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hidden Google Calendar trigger wired to your styled buttons -->
+  <div id="gcal-hidden-trigger" style="display: none;">
+    <script>
+      (function() {
+        var target = document.currentScript;
+        window.addEventListener('load', function() {
+          if (window.calendar && calendar.schedulingButton) {
+            calendar.schedulingButton.load({
+              url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1x9gWYZFhcHqVXeRD_ZWI4_kbnxjvfeqpky-3i4smKae4ATGKOlp2X4SD6KKtBymTh5nDjuVnT?gv=true',
+              color: '#10b981',
+              label: 'Book an appointment',
+              target: target,
+            });
+          }
+        });
+      })();
+
+      document.querySelectorAll('.open-gcal-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var gcalBtn = document.querySelector('#gcal-hidden-trigger button');
+          if (gcalBtn) {
+            gcalBtn.click();
+          } else {
+            window.open('https://calendar.google.com/calendar/appointments/schedules/AcZssZ1x9gWYZFhcHqVXeRD_ZWI4_kbnxjvfeqpky-3i4smKae4ATGKOlp2X4SD6KKtBymTh5nDjuVnT?gv=true', '_blank');
+          }
+        });
+      });
+    </script>
+  </div>
+
+  <!-- One-Tap vCard (.vcf) Generator Script (Matches Digital Card) -->
+  <script>
+    document.querySelectorAll('.save-contact-btn').forEach(function (button) {
+      button.addEventListener('click', async function () {
+        var btn = this;
+        var originalText = btn.textContent;
+        btn.textContent = 'Preparing Contact...';
+
+        var photoLine = '';
+        try {
+          var res = await fetch('agent-photo.jpg');
+          var blob = await res.blob();
+          var base64 = await new Promise(function (resolve, reject) {
+            var reader = new FileReader();
+            reader.onloadend = function () {
+              resolve(reader.result.split(',')[1]);
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+          });
+          photoLine = 'PHOTO;ENCODING=b;TYPE=JPEG:' + base64;
+        } catch (err) {
+          photoLine = '';
+        }
+
+        var vcardLines = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'N:Rodriguez;Devon;;;',
+          'FN:Devon Rodriguez - DBR Insurance Agency',
+          'ORG:DBR Insurance Agency',
+          'TITLE:Licensed Health & Life Insurance Agent',
+          'TEL;TYPE=CELL,VOICE:+14074067628',
+          'URL:https://dbrinsure.com',
+          'ADR;TYPE=WORK:;;Orlando;FL;;US',
+          'NOTE:FL License #G396474 | NPN #22450223 | Flexible Health, Self-Employed, Life & Supplemental Coverage'
+        ];
+
+        if (photoLine) {
+          vcardLines.push(photoLine);
+        }
+        vcardLines.push('END:VCARD');
+
+        var vcardBlob = new Blob([vcardLines.join('\r\n')], { type: 'text/vcard;charset=utf-8' });
+        var url = URL.createObjectURL(vcardBlob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'Devon-Rodriguez-DBR-Insurance.vcf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        btn.textContent = originalText;
+      });
+    });
+  </script>
+
+</body>
+</html>
