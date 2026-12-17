@@ -107,3 +107,165 @@
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 700;
+    }
+
+    .status-active {
+      background: rgba(16, 185, 129, 0.14);
+      color: #047857;
+    }
+
+    .status-pending {
+      background: var(--bg-alt, #f1f5f9);
+      color: var(--text-muted, #64748b);
+    }
+
+    .verify-link {
+      color: var(--accent-hover, #059669);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .verify-link:hover {
+      text-decoration: underline;
+    }
+
+    .states-note {
+      background: var(--bg-alt, #f8fafc);
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted, #475569);
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .states-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .states-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .states-btn:active {
+      transform: scale(0.98);
+    }
+
+    .states-btn-primary {
+      background: var(--accent, #10b981);
+      color: var(--white, #ffffff);
+    }
+
+    .states-btn-outline {
+      background: var(--bg-alt, #f8fafc);
+      color: var(--primary, #0b192c);
+      border: 1px solid var(--border, #e2e8f0);
+    }
+
+    .states-footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted, #64748b);
+    }
+
+    .states-footer a {
+      color: var(--accent-hover, #059669);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 480px) {
+      .states-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="states-page">
+
+  <main class="states-card">
+    <div class="states-header">
+      <div class="states-eyebrow">DBR Insurance Agency</div>
+      <h1>Licensed States Directory</h1>
+      <p>Devon Rodriguez • NPN #22450223</p>
+    </div>
+
+    <div class="states-body">
+      <h2 class="states-section-title">Active Licenses</h2>
+      <div class="states-table-wrap">
+        <table class="states-table">
+          <thead>
+            <tr>
+              <th>State</th>
+              <th>License #</th>
+              <th>Status</th>
+              <th>Verify</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Florida</strong></td>
+              <td>#G396474</td>
+              <td><span class="status-badge status-active">Active</span></td>
+              <td><a href="https://licenseesearch.fldfs.com/" target="_blank" rel="noopener noreferrer" class="verify-link">FL DFS ↗</a></td>
+            </tr>
+            <!--
+            TEMPLATE — Copy & paste this row for each new non-resident license approved via NIPR:
+            <tr>
+              <td><strong>Texas</strong></td>
+              <td>#XXXXXXX</td>
+              <td><span class="status-badge status-active">Active</span></td>
+              <td><a href="https://nipr.com/help/look-up-your-npn" target="_blank" rel="noopener noreferrer" class="verify-link">Verify ↗</a></td>
+            </tr>
+            -->
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="states-section-title">Expanding Soon</h2>
+      <div class="states-table-wrap">
+        <table class="states-table">
+          <thead>
+            <tr>
+              <th>State</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Additional states coming soon</td>
+              <td><span class="status-badge status-pending">Pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="states-note">
+        Don't see your state listed yet? Reach out anyway—if we're not yet appointed in your state, we can let you know our expected approval timeline or connect you with a trusted licensed colleague.
+      </div>
+
+      <div class="states-actions">
+        <a href="https://dbrinsure.com/#callback" class="states-btn states-btn-primary">Request a Free Plan Review</a>
+        <a href="https://dbrinsure.com/" class="states-btn states-btn-outline">← Back to Homepage</a>
+      </div>
+
+      <div class="states-footer">
+        <a href="https://dbrinsure.com/card">Digital Card</a> • <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
