@@ -900,6 +900,30 @@ body {
     margin-top: 24px;
     padding: 14px 16px;
   }
+  .view-states-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    padding: 11px 22px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    background: var(--accent, #10b981);
+    color: var(--white, #ffffff);
+    text-decoration: none;
+    border: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  
+  .view-states-btn:hover {
+    background: var(--accent-hover, #059669);
+    transform: translateY(-1px);
+  }
+  
+  .view-states-btn:active {
+    transform: scale(0.98);
+  }
   .footer-links {
     flex-wrap: wrap;
     gap: 14px 18px;
