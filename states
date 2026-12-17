@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Licensed States | DBR Insurance Agency</title>
+  <meta name="description" content="View active and upcoming state insurance licenses for Devon Rodriguez and DBR Insurance Agency (NPN #22450223)." />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    body.states-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background-color: var(--bg-alt, #f8fafc);
+    }
+
+    .states-card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--white, #ffffff);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg, 0 20px 50px rgba(0, 0, 0, 0.12));
+    }
+
+    .states-header {
+      background: var(--primary, #0b192c);
+      padding: 32px 24px 26px;
+      color: var(--white, #ffffff);
+      text-align: center;
+    }
+
+    .states-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+
+    .states-header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: var(--white, #ffffff);
+    }
+
+    .states-header p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .states-body {
+      padding: 24px 22px 26px;
+    }
+
+    .states-section-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary, #0b192c);
+      margin: 0 0 12px;
+    }
+
+    .states-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+
+    table.states-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+
+    .states-table th {
+      background: var(--bg-alt, #f8fafc);
+      color: var(--text-muted, #475569);
+      font-weight: 700;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+    }
+
+    .states-table td {
+      padding: 12px 14px;
+      color: var(--primary, #0b192c);
+      border-bottom: 1px solid var(--border, #e2e8f0);
+    }
+
+    .states-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
