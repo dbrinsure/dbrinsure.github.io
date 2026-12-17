@@ -388,10 +388,7 @@
         var result = await response.json();
 
         if (result.success) {
-          status.style.color = 'var(--accent-hover)';
-          status.textContent = 'Thank you! Your request was received—Devon will reach out shortly.';
-          status.style.display = 'block';
-          form.reset();
+          window.location.href = 'thank-you.html';
         } else {
           throw new Error(result.message || 'Submission failed');
         }
