@@ -232,61 +232,67 @@
 
     <div class="license-pill">FL License #G396474 • NPN #22450223</div>
 
-    <!-- One-Tap vCard (.vcf) Generator Script (with Embedded Photo) -->
-  <script>
-    document.getElementById('saveContactBtn').addEventListener('click', async function () {
-      var btn = this;
-      var originalText = btn.innerHTML;
-      btn.textContent = 'Preparing Contact...';
-
-      var photoLine = '';
-      try {
-        var res = await fetch('agent-photo.jpg');
-        var blob = await res.blob();
-        var base64 = await new Promise(function (resolve, reject) {
-          var reader = new FileReader();
-          reader.onloadend = function () {
-            resolve(reader.result.split(',')[1]);
-          };
-          reader.onerror = reject;
-          reader.readAsDataURL(blob);
-        });
-        photoLine = 'PHOTO;ENCODING=b;TYPE=JPEG:' + base64;
-      } catch (err) {
-        photoLine = '';
-      }
-
-      var vcardLines = [
-        'BEGIN:VCARD',
-        'VERSION:3.0',
-        'N:Rodriguez;Devon;;;',
-        'FN:Devon Rodriguez - DBR Insurance Agency',
-        'ORG:DBR Insurance Agency',
-        'TITLE:Licensed Health & Life Insurance Agent',
-        'TEL;TYPE=CELL,VOICE:+14074067628',
-        'URL:https://dbrinsure.com',
-        'ADR;TYPE=WORK:;;Orlando;FL;;US',
-        'NOTE:FL License #G396474 | NPN #22450223 | Flexible Health, Self-Employed, Life & Supplemental Coverage'
-      ];
-
-      if (photoLine) {
-        vcardLines.push(photoLine);
-      }
-      vcardLines.push('END:VCARD');
-
-      var vcardBlob = new Blob([vcardLines.join('\r\n')], { type: 'text/vcard;charset=utf-8' });
-      var url = URL.createObjectURL(vcardBlob);
-      var link = document.createElement('a');
-      link.href = url;
-      link.download = 'Devon-Rodriguez-DBR-Insurance.vcf';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-
-      btn.innerHTML = originalText;
-    });
-  </script>
+    <!-- One-Tap vCard (.vcf) Generator Script (Auto-Resized Embedded Photo) -->
+    <script>
+      document.getElementById('saveContactBtn').addEventListener('click', async function () {
+        var btn = this;
+        var originalText = btn.innerHTML;
+        btn.textContent = 'Preparing Contact...';
+  
+        var photoLine = '';
+        try {
+          var img = new Image();
+          img.src = 'agent-photo.jpg';
+          await new Promise(function (resolve, reject) {
+            img.onload = resolve;
+            img.onerror = reject;
+          });
+  
+          var maxSize = 300;
+          var scale = Math.min(maxSize / img.width, maxSize / img.height, 1);
+          var canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  
+          var dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          photoLine = 'PHOTO;ENCODING=b;TYPE=JPEG:' + dataUrl.split(',')[1];
+        } catch (err) {
+          photoLine = '';
+        }
+  
+        var vcardLines = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'N:Rodriguez;Devon;;;',
+          'FN:Devon Rodriguez - DBR Insurance Agency',
+          'ORG:DBR Insurance Agency',
+          'TITLE:Licensed Health & Life Insurance Agent',
+          'TEL;TYPE=CELL,VOICE:+14074067628',
+          'URL:https://dbrinsure.com',
+          'ADR;TYPE=WORK:;;Orlando;FL;;US',
+          'NOTE:FL License #G396474 | NPN #22450223 | Flexible Health, Self-Employed, Life & Supplemental Coverage'
+        ];
+  
+        if (photoLine) {
+          vcardLines.push(photoLine);
+        }
+        vcardLines.push('END:VCARD');
+  
+        var vcardBlob = new Blob([vcardLines.join('\r\n')], { type: 'text/vcard;charset=utf-8' });
+        var url = URL.createObjectURL(vcardBlob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'Devon-Rodriguez-DBR-Insurance.vcf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+  
+        btn.innerHTML = originalText;
+      });
+    </script>
 
     <!-- Direct Call & Text -->
     <div class="btn-row">
