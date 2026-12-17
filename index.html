@@ -75,6 +75,9 @@
           <h2 class="mobile-agent-name">Devon Rodriguez</h2>
           <span class="badge mobile-badge">Insurance Agent • FL License #G396474 • NPN #22450223</span>
           <a href="https://licenseesearch.fldfs.com/" target="_blank" rel="noopener noreferrer" class="mobile-verify-link">Verify State Insurance License ↗</a>
+          <button type="button" class="save-contact-btn" style="display: inline-block; margin-top: 10px; padding: 0; background: none; border: none; font-size: 0.9rem; font-weight: 700; color: #34d399; cursor: pointer;">
+            + Save Contact Info
+          </button>
         </div>
   
         <span class="badge desktop-badge">Florida 2-15 Licensed • NPN #22450223</span>
@@ -97,9 +100,9 @@
             <p class="agent-title">Licensed Florida Insurance Agent</p>
             <p class="agent-location">Based in Orlando, Florida</p>
             <p class="agent-meta">FL License #G396474 • NPN #22450223</p>
-            <a href="devon-rodriguez.vcf" download="Devon-Rodriguez-DBR-Insurance.vcf" style="display: inline-block; margin-top: 8px; font-size: 0.85rem; font-weight: 700; color: #10b981; text-decoration: none;">
+            <button type="button" id="heroSaveContactBtn" class="save-contact-btn" style="display: inline-block; margin-top: 8px; padding: 0; background: none; border: none; font-size: 0.85rem; font-weight: 700; color: #10b981; cursor: pointer;">
               + Save Contact Info
-            </a>
+            </button>
           </div>
         </div>
   
@@ -310,52 +313,3 @@
             <a href="https://www.linkedin.com/company/dbrinsure/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-                <rect x="2" y="9" width="4" height="12"/>
-                <circle cx="4" cy="4" r="2"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="disclaimers">
-        <p>
-          <strong>Important Disclosure:</strong> DBR Insurance Agency is an independent licensed insurance agency and is not affiliated with, endorsed by, or acting on behalf of HealthCare.gov, Medicare, the Centers for Medicare & Medicaid Services (CMS), or any federal or state government agency. We do not offer every plan available in your area. Any information we provide is limited to those plans we do offer in your Florida county. Please contact HealthCare.gov or 1-800-318-2596 (or Medicare.gov / 1-800-MEDICARE for Medicare inquiries) to get information on all of your options. Plan availability, benefits, and subsidy eligibility vary by county, household size, and income. No obligation to enroll. DBR Insurance Agency and its agents do not provide tax or legal advice; consult a qualified tax or legal professional regarding your specific situation.
-        </p>
-        <p class="copyright">© 2026 DBR Insurance Agency. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Hidden Google Calendar trigger wired to your styled buttons -->
-  <div id="gcal-hidden-trigger" style="display: none;">
-    <script>
-      (function() {
-        var target = document.currentScript;
-        window.addEventListener('load', function() {
-          if (window.calendar && calendar.schedulingButton) {
-            calendar.schedulingButton.load({
-              url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1x9gWYZFhcHqVXeRD_ZWI4_kbnxjvfeqpky-3i4smKae4ATGKOlp2X4SD6KKtBymTh5nDjuVnT?gv=true',
-              color: '#10b981',
-              label: 'Book an appointment',
-              target: target,
-            });
-          }
-        });
-      })();
-
-      document.querySelectorAll('.open-gcal-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          var gcalBtn = document.querySelector('#gcal-hidden-trigger button');
-          if (gcalBtn) {
-            gcalBtn.click();
-          } else {
-            window.open('https://calendar.google.com/calendar/appointments/schedules/AcZssZ1x9gWYZFhcHqVXeRD_ZWI4_kbnxjvfeqpky-3i4smKae4ATGKOlp2X4SD6KKtBymTh5nDjuVnT?gv=true', '_blank');
-          }
-        });
-      });
-    </script>
-  </div>
-
-</body>
-</html>
