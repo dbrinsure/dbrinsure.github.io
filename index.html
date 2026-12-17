@@ -61,7 +61,7 @@
         <a href="#services">Coverage</a>
         <a href="#reviews">Reviews</a>
         <a href="tel:+14074067628" class="nav-phone">(407) 406-7628</a>
-        <a href="#callback" class="btn btn-sm">Free Consultation</a>
+        <button type="button" class="btn btn-sm open-gcal-btn">Free Consultation</button>
       </nav>
     </div>
   </header>
@@ -82,7 +82,7 @@
         <p>Helping individuals, families, and self-employed professionals compare Affordable Care Act (Marketplace) plans, Medicare options, and Life coverage—by phone, virtual appointment, or in person across Central Florida.</p>
   
         <div class="hero-cta">
-          <a href="#callback" class="btn btn-primary">Book a Free Plan Review</a>
+          <button type="button" class="btn btn-primary open-gcal-btn">Book a Free Plan Review</button>
           <a href="tel:4074067628" class="btn btn-secondary">Call (407) 406-7628</a>
         </div>
         <p class="sub-note">No extra fees—plan consultations and enrollment guidance are provided at zero additional cost to you.</p>
@@ -192,74 +192,43 @@
     </div>
   </section>
 
- <!-- Appointment Booking Section -->
-  <section id="callback" class="section section-alt">
-    <div class="container" style="max-width: 760px; margin: 0 auto; text-align: center;">
-      <h2 class="section-title" style="color: #ffffff; margin-bottom: 10px;">
-        Book Your Free <span style="color: #10b981;">30-Minute</span> Plan Review
-      </h2>
-      <p class="section-subtitle" style="color: #cbd5e1; margin-bottom: 24px;">
-        Skip the phone tag—pick a time that works for you and I'll call you directly from <strong style="color: #ffffff;">(407) 406-7628</strong>.
-      </p>
-  
-      <div style="display: flex; justify-content: center; align-items: center; margin: 28px auto; padding: 8px;">
-        <div style="border-radius: 12px; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35), 0 10px 25px rgba(0, 0, 0, 0.35); display: inline-block;">
-          <!-- Google Calendar Appointment Scheduling begin -->
-          <script>
-          (function() {
-            var target = document.currentScript;
-            window.addEventListener('load', function() {
-              calendar.schedulingButton.load({
-                url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1x9gWYZFhcHqVXeRD_ZWI4_kbnxjvfeqpky-3i4smKae4ATGKOlp2X4SD6KKtBymTh5nDjuVnT?gv=true',
-                color: '#10b981',
-                label: 'Book an appointment',
-                target,
-              });
-            });
-          })();
-          </script>
-          <!-- end Google Calendar Appointment Scheduling -->
-        </div>
-      </div>
-  
-      <p class="privacy-callout" style="margin-top: 24px; text-align: left;">
-        <strong>Your Privacy Matters:</strong> For your security, please do <em>not</em> include Social Security numbers, dates of birth, or medical conditions in the booking notes. Sensitive enrollment details are handled strictly through encrypted, compliant carrier and Marketplace portals.
-      </p>
-    </div>
-  </section>
-
-  <!-- Client Reviews -->
-  <section id="reviews" class="section">
+  <!-- Client Reviews (Dark Background, White Cards) -->
+  <section id="reviews" class="section section-alt">
     <div class="container">
-      <h2 class="section-title">The Client Experience</h2>
-      <p class="section-subtitle">Dedicated, transparent guidance for individuals, families, and self-employed professionals.</p>
+      <h2 class="section-title" style="color: #ffffff;">The Client Experience</h2>
+      <p class="section-subtitle" style="color: #cbd5e1;">Dedicated, transparent guidance for individuals, families, and self-employed professionals.</p>
 
       <div class="cards-grid reviews-track">
-        <div class="card review-card">
+        <div class="card review-card" style="background: #ffffff;">
           <div class="stars">★★★★★</div>
           <p>"Made comparing health options effortless. Verified our doctors and helped us find a plan that fit our monthly budget."</p>
           <strong>— Family Health Coverage</strong>
         </div>
-        <div class="card review-card">
+        <div class="card review-card" style="background: #ffffff;">
           <div class="stars">★★★★★</div>
           <p>"Clear, honest answers without any pressure. Having a local Orlando agent I can actually call directly makes all the difference."</p>
           <strong>— Central Florida Client</strong>
         </div>
-        <div class="card review-card">
+        <div class="card review-card" style="background: #ffffff;">
           <div class="stars">★★★★★</div>
           <p>"Walked me through my 1099 health options in plain English and checked my prescriptions before we picked a plan."</p>
           <strong>— Self-Employed Client, FL</strong>
         </div>
-        <div class="card review-card">
+        <div class="card review-card" style="background: #ffffff;">
           <div class="stars">★★★★★</div>
           <p>"Quick, helpful walkthrough on term life coverage so my family has solid protection without overpaying."</p>
           <strong>— Orlando Household</strong>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="licensed-states-bar">
+  <!-- Licensed States Strip (White Background) -->
+  <section class="section" style="padding: 36px 0; background: #ffffff;">
+    <div class="container">
+      <div class="licensed-states-bar" style="margin-top: 0;">
         <div class="states-group">
-          <span class="states-label">Currently Licensed In:</span>
+          <span class="states-label" style="font-size: 1.4rem; font-weight: 700;">Currently Licensed In:</span>
           <div class="states-pills-wrap">
             <span class="state-pill">Florida</span>
           </div>
@@ -321,6 +290,36 @@
       </div>
     </div>
   </footer>
+
+  <!-- Hidden Google Calendar trigger wired to your styled buttons -->
+  <div id="gcal-hidden-trigger" style="display: none;">
+    <script>
+      (function() {
+        var target = document.currentScript;
+        window.addEventListener('load', function() {
+          if (window.calendar && calendar.schedulingButton) {
+            calendar.schedulingButton.load({
+              url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1x9gWYZFhcHqVXeRD_ZWI4_kbnxjvfeqpky-3i4smKae4ATGKOlp2X4SD6KKtBymTh5nDjuVnT?gv=true',
+              color: '#10b981',
+              label: 'Book an appointment',
+              target: target,
+            });
+          }
+        });
+      })();
+
+      document.querySelectorAll('.open-gcal-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var gcalBtn = document.querySelector('#gcal-hidden-trigger button');
+          if (gcalBtn) {
+            gcalBtn.click();
+          } else {
+            window.open('https://calendar.google.com/calendar/appointments/schedules/AcZssZ1x9gWYZFhcHqVXeRD_ZWI4_kbnxjvfeqpky-3i4smKae4ATGKOlp2X4SD6KKtBymTh5nDjuVnT?gv=true', '_blank');
+          }
+        });
+      });
+    </script>
+  </div>
 
 </body>
 </html>
