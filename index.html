@@ -192,32 +192,36 @@
     </div>
   </section>
 
-  <!-- Appointment Booking Section -->
+ <!-- Appointment Booking Section -->
   <section id="callback" class="section section-alt">
-    <div class="container" style="max-width: 720px; margin: 0 auto; text-align: center;">
-      <h2 class="section-title" style="margin-bottom: 10px;">Book Your Free <span style="color: #10b981;">30-Minute</span> Plan Review</h2>
-      <p class="section-subtitle" style="margin-bottom: 24px;">
-        Skip the phone tag—pick a time that works for you and I'll call you directly from <strong>(407) 406-7628</strong>.
+    <div class="container" style="max-width: 760px; margin: 0 auto; text-align: center;">
+      <h2 class="section-title" style="color: #ffffff; margin-bottom: 10px;">
+        Book Your Free <span style="color: #10b981;">30-Minute</span> Plan Review
+      </h2>
+      <p class="section-subtitle" style="color: #cbd5e1; margin-bottom: 24px;">
+        Skip the phone tag—pick a time that works for you and I'll call you directly from <strong style="color: #ffffff;">(407) 406-7628</strong>.
       </p>
-
-      <div style="margin: 24px 0;">
-        <!-- Google Calendar Appointment Scheduling begin -->
-        <script>
-        (function() {
-          var target = document.currentScript;
-          window.addEventListener('load', function() {
-            calendar.schedulingButton.load({
-              url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1x9gWYZFhcHqVXeRD_ZWI4_kbnxjvfeqpky-3i4smKae4ATGKOlp2X4SD6KKtBymTh5nDjuVnT?gv=true',
-              color: '#10b981',
-              label: 'Book an appointment',
-              target,
+  
+      <div style="display: flex; justify-content: center; align-items: center; margin: 28px auto; padding: 8px;">
+        <div style="border-radius: 12px; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35), 0 10px 25px rgba(0, 0, 0, 0.35); display: inline-block;">
+          <!-- Google Calendar Appointment Scheduling begin -->
+          <script>
+          (function() {
+            var target = document.currentScript;
+            window.addEventListener('load', function() {
+              calendar.schedulingButton.load({
+                url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1x9gWYZFhcHqVXeRD_ZWI4_kbnxjvfeqpky-3i4smKae4ATGKOlp2X4SD6KKtBymTh5nDjuVnT?gv=true',
+                color: '#10b981',
+                label: 'Book an appointment',
+                target,
+              });
             });
-          });
-        })();
-        </script>
-        <!-- end Google Calendar Appointment Scheduling -->
+          })();
+          </script>
+          <!-- end Google Calendar Appointment Scheduling -->
+        </div>
       </div>
-
+  
       <p class="privacy-callout" style="margin-top: 24px; text-align: left;">
         <strong>Your Privacy Matters:</strong> For your security, please do <em>not</em> include Social Security numbers, dates of birth, or medical conditions in the booking notes. Sensitive enrollment details are handled strictly through encrypted, compliant carrier and Marketplace portals.
       </p>
