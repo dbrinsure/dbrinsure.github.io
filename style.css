@@ -470,12 +470,10 @@ body {
 }
 
 .states-group {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 10px;
 }
 
 .states-group-upcoming {
