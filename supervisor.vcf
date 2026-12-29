@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;Chad;;;
+FN:Chad
+ORG:PTH Agency L.L.C
+TITLE:Health Insurance Advisor
+TEL;TYPE=WORK,VOICE:+14073713231
+EMAIL;TYPE=WORK,INTERNET:Chad@pthagencyllc.com
+ADR;TYPE=WORK:;;122 West Pine St #108;Orlando;FL;32801;USA
+NOTE:Your Health - Our Priority
+PHOTO;VALUE=URI:supervisor-photo.jpg
+END:VCARD

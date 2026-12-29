@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Save Contacts | PTH Agency L.L.C</title>
+  <style>
+    :root {
+      --bg: #050507;
+      --gold: #d4af37;
+      --gold-bright: #f3d27a;
+      --gold-hover: #e5c352;
+      --gold-text: #141109;
+      --border: rgba(212, 175, 55, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      min-height: 100dvh;
+      padding: 18px 14px 28px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .stack {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    .save-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+      color: var(--gold-text);
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.22);
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .save-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .save-btn:active {
+      transform: scale(0.99);
+    }
+
+    .save-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="stack">
+    <!-- 1. Chad's Card -->
+    <section class="card-group" aria-label="Chad contact card">
+      <img src="ChadiCard_2.PNG" alt="Chad - PTH Agency L.L.C business card" class="card-img">
+      <a href="supervisor.vcf" class="save-btn" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <line x1="19" y1="8" x2="19" y2="14"/>
+          <line x1="22" y1="11" x2="16" y2="11"/>
+        </svg>
+        Save Chad's Contact
+      </a>
+    </section>
+
+    <!-- 2. Devon's Card -->
+    <section class="card-group" aria-label="Devon Rodriguez contact card">
+      <img src="DevonCard_2.PNG" alt="Devon Rodriguez - PTH Agency L.L.C business card" class="card-img">
+      <a href="devon-rodriguez.vcf" class="save-btn" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <line x1="19" y1="8" x2="19" y2="14"/>
+          <line x1="22" y1="11" x2="16" y2="11"/>
+        </svg>
+        Save My Contact
+      </a>
+    </section>
+  </main>
+</body>
+</html>
