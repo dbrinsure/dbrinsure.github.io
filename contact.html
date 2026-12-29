@@ -98,7 +98,7 @@
   <main class="stack">
     <!-- 1. Chad's Card -->
     <section class="card-group" aria-label="Chad contact card">
-      <img src="ChadiCard_2_2.PNG" alt="Chad - PTH Agency L.L.C business card" class="card-img">
+      <img src="ChadiCard_2.PNG" alt="Chad - PTH Agency L.L.C business card" class="card-img">
       <button type="button" id="saveChadBtn" class="save-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
@@ -112,7 +112,7 @@
 
     <!-- 2. Devon's Card -->
     <section class="card-group" aria-label="Devon Rodriguez contact card">
-      <img src="DevonCard_2_2.PNG" alt="Devon Rodriguez - PTH Agency L.L.C business card" class="card-img">
+      <img src="DevonCard_2.PNG" alt="Devon Rodriguez - PTH Agency L.L.C business card" class="card-img">
       <button type="button" id="saveDevonBtn" class="save-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
@@ -145,7 +145,8 @@
             reader.readAsDataURL(blob);
           });
           if (base64) {
-            photoLine = 'PHOTO;ENCODING=b;TYPE=JPEG:' + base64;
+            var imgType = blob.type === 'image/png' ? 'PNG' : 'JPEG';
+            photoLine = 'PHOTO;ENCODING=b;TYPE=' + imgType + ':' + base64;
           }
         }
       } catch (err) {
